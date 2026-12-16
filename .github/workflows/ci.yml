@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cargo Test (Forbid Unsafe)
+        run: cargo test --verbose
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pytest Provenance Engine & Audit Ledger
+        run: |
+          pip install -r requirements.txt
+          PYTHONPATH=. pytest -v
+      - name: Gate G-05 Quarantine Check
+        run: python3 scripts/quarantine_check.py
