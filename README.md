@@ -7,7 +7,7 @@ Deterministic, `#![forbid(unsafe_code)]` Rust pre-emission runtime circuit break
 - **Cryptographic Schema Pinning (`SHA-256`):** Prevents mid-session stateless MCP tool-definition "rug-pull" mutations.
 - **Stateful Capability-Graph Containment:** Halts *untrusted context ingestion -> sensitive local secret access -> external egress* ("lethal trifecta") chains outside the LLM runtime.
 - **Shift-Invariant Logit-Entropy Scoring:** Numerically stable log-sum-exp anomaly gating in milli-nats.
-- **Causal Residual Provenance & Hash-Chained Audit Ledger (`provenance/`):** Combines L2-normalized latent reconstruction residuals (`FAISS IndexIVFPQ`, compressing $10^8 \times 256$-D fingerprints into $3.2\text{ GB}$ PQ codes) with append-only `SHA-256` chaining aligned with EU PLD (2024/2853) Article 9, EU AI Act Article 50, ISO/IEC 42001, and SOC 2 logging.
+- **Causal residual provenance & hash-chained audit ledger (`provenance/`):** Combines L2-normalized residuals with an optional `FAISS IndexIVFPQ` backend or an exact Python fallback, plus append-only `SHA-256` chaining. Scale, memory use, and compliance mappings require separate benchmarks and control crosswalks.
 
 ## Quickstart Verification
 ```bash

@@ -1,6 +1,6 @@
-"""
-FAISS IndexIVFPQ (100M-vector scale in <6.5 GB RAM) Causal Fingerprint Index
-and Immutable Hash-Chained Compliance Ledger (EU AI Act Art. 50 / ISO 42001 / SOC 2).
+"""Optional FAISS residual index and hash-chained audit ledger.
+
+Capacity, memory, and compliance mappings are not benchmarked by this package.
 """
 import hashlib
 import sqlite3
@@ -92,7 +92,11 @@ class CausalFingerprintIndex:
 
 
 class ImmutableComplianceLedger:
-    """Append-only SHA-256 hash-chained audit database for EU AI Act Art. 50 & SOC 2."""
+    """Append-only SHA-256 hash-chained audit database with reference labels.
+
+    The stored fields can support a future control crosswalk, but this package
+    does not establish legal, regulatory, or certification conformance.
+    """
 
     def __init__(self, db_path: str = ":memory:") -> None:
         self.conn = sqlite3.connect(db_path, check_same_thread=False)
@@ -173,11 +177,11 @@ class ImmutableComplianceLedger:
         return {
             "request_id": req_uuid,
             "timestamp_utc": now_utc,
-            "compliance_mapping": [
-                "EU_AI_ACT_ART_50",
-                "ISO_42001",
-                "NIST_AI_RMF_600_1",
-                "SOC2",
+            "reference_labels": [
+                "EU_AI_ACT_ART_50_REFERENCE",
+                "ISO_42001_REFERENCE",
+                "NIST_AI_RMF_600_1_REFERENCE",
+                "SOC2_REFERENCE",
             ],
             "layers": {
                 "c2pa_manifest": {
