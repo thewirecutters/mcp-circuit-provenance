@@ -1,4 +1,7 @@
-"""Append-only SHA-256 hash-chained MCP & EU PLD Art. 9 / EU AI Act Art. 50 audit ledger."""
+"""Append-only SHA-256 hash-chained MCP audit ledger.
+
+The ledger is an evidence primitive, not a legal or regulatory conformance claim.
+"""
 import hashlib
 import sqlite3
 import uuid
